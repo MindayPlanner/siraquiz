@@ -1,0 +1,27 @@
+SiraQuiz — Apprends. Découvre. Approfondis.
+============================================
+
+Quiz hors ligne consacré à la vie du Prophète Muhammad ﷺ.
+
+DÉMARRAGE RAPIDE
+  Double-cliquez sur index.html. L'application s'ouvre dans votre navigateur
+  et fonctionne sans connexion Internet. Vos résultats sont enregistrés sur
+  cet appareil uniquement (localStorage).
+
+INSTALLATION SUR L'ÉCRAN D'ACCUEIL (facultatif)
+  Nécessite de publier le dossier sur un hébergement https (Netlify Drop,
+  GitHub Pages…). Voir Guide-SiraQuiz.pdf, section 6.
+
+CONTENU DU DOSSIER
+  index.html            Structure des écrans
+  style.css             Design et responsive
+  script.js             Logique de l'application et sauvegarde locale
+  questions.js          Banque de questions (95 questions, 3 niveaux)
+  manifest.webmanifest  Installation (mode https)
+  sw.js                 Fonctionnement hors ligne (mode https)
+  icons/                Icônes de l'application
+  Guide-SiraQuiz.pdf    Guide d'utilisation et d'installation
+
+CONFIDENTIALITÉ
+  Aucun serveur, aucun compte, aucune API, aucune publicité, aucun suivi.
+  Aucune donnée ne quitte l'appareil.

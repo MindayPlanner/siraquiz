@@ -1,0 +1,19 @@
+{
+  "name": "SiraQuiz — La vie du Prophète ﷺ",
+  "short_name": "SiraQuiz",
+  "description": "Quiz hors ligne pour découvrir et approfondir la Sîra. Apprends. Découvre. Approfondis.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F1E8",
+  "theme_color": "#F4F1E8",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

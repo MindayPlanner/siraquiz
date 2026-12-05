@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sécurité / confidentialité : le navigateur bloque toute requête réseau
+       émise par la page (fetch, XHR, WebSocket, beacon) et tout envoi de formulaire. -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>SiraQuiz — Apprends. Découvre. Approfondis.</title>
+  <meta name="description" content="SiraQuiz : un quiz élégant et hors ligne pour découvrir et approfondir la vie du Prophète Muhammad ﷺ.">
+  <meta name="theme-color" content="#F4F1E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SiraQuiz">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <!-- Le lien vers le manifeste est ajouté par script.js uniquement lorsque
+       l'application est servie en http(s) (inutile en ouverture directe du fichier). -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Symboles SVG réutilisables (motif géométrique) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Étoile à huit branches (khâtam), formée de deux carrés superposés -->
+      <symbol id="star8" viewBox="0 0 100 100">
+        <path d="M50 4 L63.4 17.6 L82.5 17.5 L82.4 36.6 L96 50 L82.4 63.4 L82.5 82.5 L63.4 82.4 L50 96 L36.6 82.4 L17.5 82.5 L17.6 63.4 L4 50 L17.6 36.6 L17.5 17.5 L36.6 17.6 Z"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header class="topbar">
+    <a href="#accueil" class="brand" aria-label="SiraQuiz — accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><use href="#star8" class="brand-star"/><circle cx="50" cy="50" r="17" class="brand-dot"/></svg>
+      </span>
+      <span class="brand-name">Sira<em>Quiz</em></span>
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#resultats" class="navbtn" data-nav="resultats"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Mes résultats</span></a>
+      <a href="#parametres" class="navbtn" data-nav="parametres"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>Paramètres</span></a>
+    </nav>
+  </header>
+
+  <div class="storage-warning" id="storageWarning" hidden>
+    La sauvegarde locale est indisponible dans ce navigateur (navigation privée ?). Vous pouvez jouer, mais vos résultats ne seront pas conservés.
+  </div>
+
+  <main id="app">
+
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="screen" id="screen-accueil" data-title="Accueil" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <g class="emblem-rot"><use href="#star8" x="10" y="10" width="180" height="180" class="emblem-outer"/></g>
+            <use href="#star8" x="40" y="40" width="120" height="120" class="emblem-inner" transform="rotate(22.5 100 100)"/>
+            <circle cx="100" cy="100" r="30" class="emblem-core"/>
+          </svg>
+        </div>
+        <p class="eyebrow">La vie du Prophète Muhammad ﷺ</p>
+        <h1 id="home-title" class="hero-title">Sira<em>Quiz</em></h1>
+        <p class="tagline">Apprends. Découvre. Approfondis.</p>
+        <p class="intro">Parcourez la Sîra à travers des questions courtes et fiables, de la naissance à La Mecque jusqu'aux dernières années à Médine. Chaque réponse est l'occasion d'apprendre quelque chose.</p>
+        <div class="hero-actions">
+          <a href="#niveaux" class="btn btn-primary btn-lg">Commencer <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#resultats" class="btn btn-ghost">Mes résultats</a>
+        </div>
+      </div>
+
+      <div class="home-stats" id="homeStats" aria-live="polite"></div>
+
+      <h2 class="section-title"><span>Trois niveaux</span></h2>
+      <div class="level-grid" id="homeLevels"></div>
+
+      <p class="privacy-chip"><svg aria-hidden="true"><use href="#i-lock"/></svg> Aucune inscription · Fonctionne hors ligne · Vos données restent sur cet appareil</p>
+    </section>
+
+    <!-- ===================== CHOIX DU NIVEAU ===================== -->
+    <section class="screen" id="screen-niveaux" data-title="Choix du niveau" aria-labelledby="levels-title">
+      <div class="screen-head">
+        <a href="#accueil" class="backlink"><svg aria-hidden="true"><use href="#i-back"/></svg> Accueil</a>
+        <h1 id="levels-title">Choisissez votre niveau</h1>
+        <p class="lead">Chaque partie compte <strong>10 questions</strong> tirées au hasard. Les questions déjà rencontrées sont mises de côté pour que chaque partie soit différente.</p>
+      </div>
+      <div class="level-grid level-grid--select" id="levelCards"></div>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section class="screen" id="screen-quiz" data-title="Quiz" aria-labelledby="quiz-question">
+      <div class="quiz-top">
+        <button type="button" class="iconbtn" id="quitQuiz" aria-label="Quitter la partie"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="quiz-meta">
+          <span class="chip" id="quizLevel">Facile</span>
+          <span class="quiz-count" id="quizCount">Question 1 / 10</span>
+        </div>
+        <span class="quiz-score" id="quizScore" aria-label="Bonnes réponses">0 ✓</span>
+      </div>
+
+      <!-- Le « chemin » : 10 étoiles qui s'illuminent au fil de la partie -->
+      <ol class="path" id="quizPath" aria-hidden="true"></ol>
+      <div class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="quizProgress">
+        <div class="progress-fill" id="quizProgressFill"></div>
+      </div>
+
+      <article class="qcard" id="qcard">
+        <p class="era" id="quizEra"></p>
+        <h1 class="qtext" id="quiz-question" tabindex="-1"></h1>
+        <div class="options" id="quizOptions" role="group" aria-labelledby="quiz-question"></div>
+
+        <div class="feedback" id="quizFeedback" hidden>
+          <p class="feedback-title" id="feedbackTitle" role="status"></p>
+          <p class="feedback-text" id="feedbackText"></p>
+        </div>
+      </article>
+
+      <div class="quiz-actions">
+        <p class="hint" id="quizHint">Astuce : touches 1 à 4 pour répondre, Entrée pour continuer.</p>
+        <button type="button" class="btn btn-primary" id="nextBtn" hidden>Question suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ===================== BILAN ===================== -->
+    <section class="screen" id="screen-bilan" data-title="Votre résultat" aria-labelledby="result-title">
+      <div class="result-card">
+        <p class="eyebrow" id="resultLevel">Niveau facile</p>
+        <div class="rosette" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <use href="#star8" x="8" y="8" width="184" height="184" class="rosette-star"/>
+            <circle cx="100" cy="100" r="70" class="rosette-track"/>
+            <circle cx="100" cy="100" r="70" class="rosette-arc" id="rosetteArc" transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="rosette-center">
+            <span class="rosette-score" id="resultScore">0<small>/10</small></span>
+            <span class="rosette-pct" id="resultPct">0 %</span>
+          </div>
+        </div>
+        <h1 class="result-title" id="result-title">Bravo !</h1>
+        <p class="result-msg" id="resultMsg"></p>
+        <div class="result-split">
+          <div><span class="dot dot-ok"></span><strong id="resultOk">0</strong> bonnes réponses</div>
+          <div><span class="dot dot-ko"></span><strong id="resultKo">0</strong> erreurs</div>
+        </div>
+        <p class="result-best" id="resultBest"></p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="replayBtn">Rejouer au même niveau</button>
+          <a href="#niveaux" class="btn btn-soft">Choisir un autre niveau</a>
+          <a href="#resultats" class="btn btn-soft">Voir mes résultats</a>
+        </div>
+        <div class="result-links">
+          <button type="button" class="linkbtn" id="reviewBtn">Revoir les réponses et explications</button>
+          <span aria-hidden="true">·</span>
+          <a href="#accueil" class="linkbtn">Retour à l'accueil</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REVUE DES RÉPONSES ===================== -->
+    <section class="screen" id="screen-revue" data-title="Revue des réponses" aria-labelledby="review-title">
+      <div class="screen-head">
+        <button type="button" class="backlink" id="reviewBack"><svg aria-hidden="true"><use href="#i-back"/></svg> Retour</button>
+        <h1 id="review-title">Revue des réponses</h1>
+        <p class="lead" id="reviewMeta"></p>
+      </div>
+      <ol class="review-list" id="reviewList"></ol>
+      <div class="center-actions">
+        <button type="button" class="btn btn-primary" id="reviewReplay">Rejouer à ce niveau</button>
+      </div>
+    </section>
+
+    <!-- ===================== MES RÉSULTATS ===================== -->
+    <section class="screen" id="screen-resultats" data-title="Mes résultats" aria-labelledby="history-title">
+      <div class="screen-head">
+        <a href="#accueil" class="backlink"><svg aria-hidden="true"><use href="#i-back"/></svg> Accueil</a>
+        <h1 id="history-title">Mes résultats</h1>
+        <p class="lead">Votre espace personnel, enregistré uniquement sur cet appareil.</p>
+      </div>
+
+      <div class="stat-grid" id="statGrid"></div>
+
+      <h2 class="section-title"><span>Meilleurs scores par niveau</span></h2>
+      <div class="best-grid" id="bestGrid"></div>
+
+      <h2 class="section-title"><span>Historique des parties</span></h2>
+      <div class="filter" role="group" aria-label="Filtrer par niveau" id="historyFilter">
+        <button type="button" class="filter-btn is-active" data-filter="all">Tous</button>
+        <button type="button" class="filter-btn" data-filter="facile">Facile</button>
+        <button type="button" class="filter-btn" data-filter="moyen">Moyen</button>
+        <button type="button" class="filter-btn" data-filter="difficile">Difficile</button>
+      </div>
+      <ol class="history-list" id="historyList"></ol>
+      <div class="empty" id="historyEmpty" hidden>
+        <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#star8"/></svg>
+        <p>Aucune partie pour le moment.</p>
+        <a href="#niveaux" class="btn btn-primary">Jouer ma première partie</a>
+      </div>
+    </section>
+
+    <!-- ===================== PARAMÈTRES ===================== -->
+    <section class="screen" id="screen-parametres" data-title="Paramètres" aria-labelledby="settings-title">
+      <div class="screen-head">
+        <a href="#accueil" class="backlink"><svg aria-hidden="true"><use href="#i-back"/></svg> Accueil</a>
+        <h1 id="settings-title">Paramètres</h1>
+      </div>
+
+      <div class="panel">
+        <h2><svg aria-hidden="true"><use href="#i-lock"/></svg> Vos données restent chez vous</h2>
+        <p>SiraQuiz fonctionne entièrement sur votre appareil. Vos résultats sont enregistrés dans la mémoire locale de votre navigateur (localStorage) et <strong>ne sont jamais envoyés</strong> à un serveur. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience.</p>
+        <p class="muted small">Ces données sont propres à ce navigateur et à cet appareil. Si vous videz les données de navigation du site, elles seront effacées.</p>
+        <dl class="kv" id="storageInfo"></dl>
+      </div>
+
+      <div class="panel">
+        <h2>Gestion des données</h2>
+        <div class="setting-row">
+          <div>
+            <p class="setting-name">Remettre à zéro la rotation des questions</p>
+            <p class="muted small">Toutes les questions redeviennent « nouvelles ». Vos résultats sont conservés.</p>
+          </div>
+          <button type="button" class="btn btn-soft" id="resetSeenBtn">Réinitialiser</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <p class="setting-name">Effacer toutes mes données</p>
+            <p class="muted small">Supprime définitivement l'historique, les scores et la progression de cet appareil.</p>
+          </div>
+          <button type="button" class="btn btn-danger" id="clearBtn">Effacer</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Installer l'application</h2>
+        <div id="installBox"></div>
+      </div>
+
+      <div class="panel">
+        <h2>À propos des questions</h2>
+        <p>Les questions s'appuient sur les sources reconnues de la Sîra : la biographie d'Ibn Hishâm (d'après Ibn Ishâq), les <em>Tabaqât</em> d'Ibn Sa'd, les recueils d'al-Bukhârî et de Muslim, <em>Zâd al-Ma'âd</em> d'Ibn al-Qayyim et <em>Ar-Rahîq al-Makhtûm</em> d'al-Mubârakfûrî.</p>
+        <p>Lorsque les historiens divergent (dates exactes, chiffres), l'explication le signale. Les dates de l'ère chrétienne sont approximatives.</p>
+        <p class="muted small" id="bankInfo"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SiraQuiz · Apprends. Découvre. Approfondis.</span>
+  </footer>
+
+  <!-- ===================== FENÊTRE DE CONFIRMATION ===================== -->
+  <dialog class="modal" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="modal-body">
+      <h2 id="confirmTitle">Confirmer</h2>
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" id="confirmCancel">Annuler</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirmer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
