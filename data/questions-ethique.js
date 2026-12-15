@@ -1,0 +1,385 @@
+/* ==========================================================================
+   SiraQuiz — Thème 5 : L'éthique et le comportement musulman
+   Références : Coran et hadiths authentiques (Sahîh) ou bons (hasan).
+   ========================================================================== */
+(function () {
+  window.SIRAQUIZ_BANK = (window.SIRAQUIZ_BANK || []).concat([
+    /* ---------------------------- palier 1 ---------------------------- */
+    { id: "e01", t: 1,
+      q: "Quel petit mot le Coran interdit-il de dire à ses parents âgés ?",
+      a: ["« Uff » (une marque d'agacement)", "« Merci »", "« Salâm »", "« Pardon »"],
+      x: "« Ne leur dis point : Uff ! et ne les brusque pas, mais adresse-leur des paroles respectueuses. »",
+      s: "Coran, sourate Al-Isrâ' (17), verset 23." },
+
+    { id: "e02", t: 1,
+      q: "Selon le Prophète ﷺ, qui mérite le plus notre bonne compagnie ?",
+      a: ["La mère", "L'ami", "Le voisin", "Le frère aîné"],
+      x: "« Ta mère », répondit-il trois fois, puis « ton père ».",
+      s: "Sahîh al-Bukhârî n°5971 ; Sahîh Muslim n°2548 (hadith d'Abû Hurayra)." },
+
+    { id: "e03", t: 1,
+      q: "Selon at-Tirmidhî, que représente un sourire adressé à son frère ?",
+      a: ["Une aumône (sadaqa)", "Une perte de temps", "Une obligation", "Une marque de faiblesse"],
+      x: "« Ton sourire à ton frère est une aumône. » Muslim rapporte aussi : « Ne méprise aucune bonne action, ne serait-ce que d'accueillir ton frère avec un visage souriant. »",
+      s: "Sunan at-Tirmidhî n°1956 (hadith d'Abû Dharr, hasan) ; Sahîh Muslim n°2626." },
+
+    { id: "e04", t: 1,
+      q: "« Que celui qui croit en Allah et au Jour dernier dise du bien ou… »",
+      a: ["« …qu'il se taise »", "« …qu'il s'en aille »", "« …qu'il prie »", "« …qu'il jeûne »"],
+      x: "Une règle simple pour maîtriser sa langue.",
+      s: "Sahîh al-Bukhârî n°6018 ; Sahîh Muslim n°47 (hadith d'Abû Hurayra)." },
+
+    { id: "e05", t: 1,
+      q: "Selon le hadith, aucun de vous ne croit vraiment tant qu'il n'aime pas pour son frère…",
+      a: ["Ce qu'il aime pour lui-même", "Ce qu'il possède déjà", "Ce que les gens aiment", "Ce qu'il n'aime pas"],
+      x: "Un principe fondamental de fraternité et d'altruisme.",
+      s: "Sahîh al-Bukhârî n°13 ; Sahîh Muslim n°45 (hadith d'Anas)." },
+
+    { id: "e06", t: 1,
+      q: "Selon le Prophète ﷺ, qui est le véritable homme fort ?",
+      a: ["Celui qui se maîtrise lorsqu'il est en colère", "Celui qui terrasse les autres à la lutte", "Celui qui a le plus de richesses", "Celui qui parle le plus fort"],
+      x: "« Le fort n'est pas celui qui terrasse les autres, mais celui qui se maîtrise au moment de la colère. »",
+      s: "Sahîh al-Bukhârî n°6114 ; Sahîh Muslim n°2609." },
+
+    { id: "e15", t: 1,
+      q: "Selon le Coran, avec qui Allah est-Il ?",
+      a: ["Avec les patients", "Avec les riches", "Avec les puissants", "Avec les plus nombreux"],
+      x: "« Ô vous qui croyez ! Cherchez secours dans la patience et la prière. Certes, Allah est avec les patients. »",
+      s: "Coran, sourate Al-Baqara (2), verset 153." },
+
+    { id: "e60", t: 1,
+      q: "Selon le Coran, comment répondre à une salutation ?",
+      a: ["Par une salutation meilleure, ou au moins équivalente", "Par un simple signe de tête", "Par le silence", "Uniquement si l'on connaît la personne"],
+      x: "« Si l'on vous salue d'une salutation, saluez d'une façon meilleure, ou rendez-la simplement. »",
+      s: "Coran, sourate An-Nisâ' (4), verset 86." },
+
+    /* ---------------------------- palier 2 ---------------------------- */
+    { id: "e07", t: 2,
+      q: "Selon al-Bukhârî et Muslim, vers quoi conduit la véracité (as-sidq) ?",
+      a: ["Vers la bonté, et la bonté conduit au Paradis", "Vers la richesse", "Vers la célébrité", "Vers la solitude"],
+      x: "À l'inverse, le mensonge conduit à la perversité, et la perversité conduit au Feu.",
+      s: "Sahîh al-Bukhârî n°6094 ; Sahîh Muslim n°2607 (hadith d'Ibn Mas'ûd)." },
+
+    { id: "e08", t: 2,
+      q: "Comment le Prophète ﷺ a-t-il défini la médisance (al-ghîba) ?",
+      a: ["Évoquer ton frère d'une manière qui lui déplairait", "Mentir sur quelqu'un", "Parler fort en public", "Se plaindre de la chaleur"],
+      x: "Si ce que tu dis est vrai, c'est de la médisance ; si c'est faux, c'est de la calomnie (buhtân).",
+      s: "Sahîh Muslim n°2589 (hadith d'Abû Hurayra)." },
+
+    { id: "e09", t: 2,
+      q: "À quoi le Coran compare-t-il la médisance ?",
+      a: ["À manger la chair de son frère mort", "À boire de l'eau salée", "À marcher pieds nus", "À allumer un feu"],
+      x: "« L'un de vous aimerait-il manger la chair de son frère mort ? Vous en auriez horreur. »",
+      s: "Coran, sourate Al-Hujurât (49), verset 12." },
+
+    { id: "e10", t: 2,
+      q: "Selon al-Bukhârî, la pudeur (al-hayâ') est…",
+      a: ["Une branche de la foi", "Un signe de faiblesse", "Une simple coutume", "Réservée aux femmes"],
+      x: "« La foi comporte plus de soixante branches, et la pudeur est une branche de la foi. »",
+      s: "Sahîh al-Bukhârî n°9 ; Sahîh Muslim n°35 (hadith d'Abû Hurayra)." },
+
+    { id: "e11", t: 2,
+      q: "Lequel de ces traits est cité parmi les trois signes de l'hypocrite ?",
+      a: ["Il trahit la confiance qu'on lui accorde", "Il voyage beaucoup", "Il dort peu", "Il parle plusieurs langues"],
+      x: "« Les signes de l'hypocrite sont trois : quand il parle, il ment ; quand il promet, il manque à sa promesse ; quand on lui confie un dépôt, il le trahit. »",
+      s: "Sahîh al-Bukhârî n°33 ; Sahîh Muslim n°59 (hadith d'Abû Hurayra)." },
+
+    { id: "e12", t: 2,
+      q: "Quel conseil le Prophète ﷺ répéta-t-il plusieurs fois à l'homme qui lui demandait une recommandation ?",
+      a: ["« Ne te mets pas en colère »", "« Voyage beaucoup »", "« Mange peu »", "« Dors tôt »"],
+      x: "L'homme répéta sa demande, et le Prophète ﷺ répéta à chaque fois : « Ne te mets pas en colère. »",
+      s: "Sahîh al-Bukhârî n°6116 (hadith d'Abû Hurayra)." },
+
+    { id: "e14", t: 2,
+      q: "Selon le Coran, que promet Allah à ceux qui sont reconnaissants ?",
+      a: ["« Je vous accorderai davantage »", "« Je vous éprouverai »", "« Je vous ferai voyager »", "« Je vous rendrai célèbres »"],
+      x: "« Si vous êtes reconnaissants, très certainement J'augmenterai Mes bienfaits pour vous. »",
+      s: "Coran, sourate Ibrâhîm (14), verset 7." },
+
+    { id: "e16", t: 2,
+      q: "Que disent les patients lorsqu'un malheur les frappe, selon le Coran ?",
+      a: ["« Innâ lillâhi wa innâ ilayhi râji'ûn »", "« Bismillâh »", "« Âmîn »", "« Mâ shâ' Allâh »"],
+      x: "« Nous appartenons à Allah et c'est vers Lui que nous retournerons. »",
+      s: "Coran, sourate Al-Baqara (2), versets 155-157." },
+
+    { id: "e18", t: 2,
+      q: "Comment le Coran qualifie-t-il le caractère du Prophète ﷺ ?",
+      a: ["D'une moralité éminente", "D'une grande sévérité", "D'une grande richesse", "D'une parole difficile"],
+      x: "« Et tu es certes d'une moralité éminente. »",
+      s: "Coran, sourate Al-Qalam (68), verset 4." },
+
+    { id: "e25", t: 2,
+      q: "Selon le Coran, qui est le plus noble auprès d'Allah ?",
+      a: ["Le plus pieux", "Le plus riche", "Celui de la meilleure lignée", "Le plus savant en langues"],
+      x: "« Nous vous avons faits peuples et tribus pour que vous vous connaissiez. Le plus noble d'entre vous, auprès d'Allah, est le plus pieux. »",
+      s: "Coran, sourate Al-Hujurât (49), verset 13." },
+
+    { id: "e34", t: 2,
+      q: "Par quel hadith célèbre, consacré à l'intention, l'imam al-Bukhârî ouvre-t-il son Sahîh ?",
+      a: ["« Les actes ne valent que par les intentions »", "« La religion est le bon conseil »", "« Ne te mets pas en colère »", "« La pudeur est une branche de la foi »"],
+      x: "« …et chacun n'aura que ce qu'il a eu l'intention de faire. »",
+      s: "Sahîh al-Bukhârî n°1 ; Sahîh Muslim n°1907 (hadith de 'Umar)." },
+
+    { id: "e49", t: 2,
+      q: "Selon le Prophète ﷺ, qui est le (vrai) musulman ?",
+      a: ["Celui dont les musulmans sont à l'abri de la langue et de la main", "Celui qui porte un vêtement blanc", "Celui qui connaît l'arabe", "Celui qui habite à La Mecque"],
+      x: "« …et l'émigré est celui qui délaisse ce qu'Allah a interdit. »",
+      s: "Sahîh al-Bukhârî n°10 (hadith de 'Abd Allâh ibn 'Amr)." },
+
+    /* ---------------------------- palier 3 ---------------------------- */
+    { id: "e13", t: 3,
+      q: "Comment le Coran recommande-t-il de répondre au mal ?",
+      a: ["Par ce qui est meilleur", "Par un mal égal", "Par l'indifférence", "Par la fuite"],
+      x: "« Repousse le mal par ce qui est meilleur, et voilà que celui avec qui tu avais une inimitié devient tel un ami chaleureux. »",
+      s: "Coran, sourate Fussilat (41), verset 34." },
+
+    { id: "e17", t: 3,
+      q: "Selon le hadith, qu'est-ce qui pèse le plus lourd dans la balance du croyant le Jour de la Résurrection ?",
+      a: ["Le bon caractère", "Les richesses données une fois", "Le nombre d'enfants", "La beauté physique"],
+      x: "« Rien n'est plus lourd dans la balance du croyant, le Jour de la Résurrection, que le bon caractère. »",
+      s: "Sunan at-Tirmidhî n°2002 ; Sunan Abî Dâwûd n°4799 (hadith d'Abû d-Dardâ', authentique)." },
+
+    { id: "e19", t: 3,
+      q: "« Celui qui ne remercie pas les gens… »",
+      a: ["« …ne remercie pas Allah »", "« …perd ses amis »", "« …sera pauvre »", "« …doit jeûner »"],
+      x: "La reconnaissance envers les gens fait partie de la reconnaissance envers Allah.",
+      s: "Sunan at-Tirmidhî n°1954 ; Sunan Abî Dâwûd n°4811 (hadith d'Abû Hurayra, authentique)." },
+
+    { id: "e20", t: 3,
+      q: "Au sujet de qui Jibrîl ne cessa-t-il de faire des recommandations au Prophète ﷺ, au point qu'il crut qu'il en ferait un héritier ?",
+      a: ["Le voisin", "Le voyageur", "Le commerçant", "L'invité"],
+      x: "« Jibrîl n'a cessé de me recommander le voisin, au point que j'ai cru qu'il allait lui donner part à l'héritage. »",
+      s: "Sahîh al-Bukhârî n°6014 ; Sahîh Muslim n°2624 (hadith de 'Âisha)." },
+
+    { id: "e21", t: 3,
+      q: "Selon le hadith, pendant combien de temps au maximum est-il permis de bouder son frère musulman ?",
+      a: ["Trois jours", "Une semaine", "Un mois", "Sans limite"],
+      x: "« Le meilleur des deux est celui qui commence par saluer l'autre. »",
+      s: "Sahîh al-Bukhârî n°6077 ; Sahîh Muslim n°2560 (hadith d'Abû Ayyûb)." },
+
+    { id: "e23", t: 3,
+      q: "Que demande le Coran lorsqu'un homme peu fiable rapporte une nouvelle ?",
+      a: ["De vérifier avant d'agir", "De la diffuser immédiatement", "De l'ignorer toujours", "De punir celui qui l'apporte"],
+      x: "« Si un pervers vous apporte une nouvelle, vérifiez-en la teneur, de crainte de nuire à des gens par ignorance. »",
+      s: "Coran, sourate Al-Hujurât (49), verset 6." },
+
+    { id: "e24", t: 3,
+      q: "Quelle sourate interdit de se moquer des autres et de s'affubler de sobriquets ?",
+      a: ["Al-Hujurât", "Al-Fâtiha", "Al-Kawthar", "Al-Fîl"],
+      x: "« Qu'un groupe ne se moque pas d'un autre groupe : ceux-ci sont peut-être meilleurs qu'eux. »",
+      s: "Coran, sourate Al-Hujurât (49), verset 11." },
+
+    { id: "e27", t: 3,
+      q: "Selon Muslim, l'aumône diminue-t-elle les richesses ?",
+      a: ["Non, l'aumône ne diminue en rien les richesses", "Oui, toujours de moitié", "Oui, d'un dixième", "Seulement le vendredi"],
+      x: "« L'aumône ne diminue en rien les biens ; Allah n'ajoute que de l'honneur à celui qui pardonne, et quiconque se fait humble pour Allah, Allah l'élève. »",
+      s: "Sahîh Muslim n°2588 (hadith d'Abû Hurayra)." },
+
+    { id: "e28", t: 3,
+      q: "Selon Muslim, que regarde Allah chez Ses serviteurs ?",
+      a: ["Leurs cœurs et leurs actes", "Leurs visages et leurs corps", "Leurs vêtements", "Leurs richesses"],
+      x: "« Allah ne regarde ni vos corps ni vos apparences, mais Il regarde vos cœurs et vos actes. »",
+      s: "Sahîh Muslim n°2564 (hadith d'Abû Hurayra)." },
+
+    { id: "e30", t: 3,
+      q: "À quoi le Prophète ﷺ compare-t-il les croyants dans leur affection et leur compassion mutuelles ?",
+      a: ["À un seul corps", "À une armée", "À un arbre isolé", "À des étoiles lointaines"],
+      x: "« …lorsqu'un membre souffre, tout le corps partage son insomnie et sa fièvre. »",
+      s: "Sahîh al-Bukhârî n°6011 ; Sahîh Muslim n°2586 (hadith d'an-Nu'mân ibn Bashîr)." },
+
+    { id: "e35", t: 3,
+      q: "Selon Muslim, le Prophète ﷺ a dit : « La religion, c'est… »",
+      a: ["« …le bon conseil (an-nasîha) »", "« …la richesse »", "« …le silence »", "« …le voyage »"],
+      x: "Le bon conseil est dû envers Allah, Son Livre, Son Messager, les dirigeants des musulmans et l'ensemble des musulmans.",
+      s: "Sahîh Muslim n°55 (hadith de Tamîm ad-Dârî)." },
+
+    { id: "e40", t: 3,
+      q: "Que demande le Coran aux croyants et aux croyantes, au sujet de leurs regards ?",
+      a: ["De baisser le regard", "De regarder le ciel", "De fermer les yeux en marchant", "De ne regarder que les livres"],
+      x: "« Dis aux croyants de baisser leurs regards et de préserver leur chasteté… Et dis aux croyantes de baisser leurs regards… »",
+      s: "Coran, sourate An-Nûr (24), versets 30-31." },
+
+    { id: "e61", t: 3,
+      q: "Interrogé sur le meilleur islam, qu'a répondu le Prophète ﷺ ?",
+      a: ["Nourrir les gens et saluer ceux que l'on connaît et ceux que l'on ne connaît pas", "Voyager pour le commerce", "Construire de grandes maisons", "Ne parler à personne"],
+      x: "Deux gestes simples qui créent l'affection entre les gens.",
+      s: "Sahîh al-Bukhârî n°12 ; Sahîh Muslim n°39 (hadith de 'Abd Allâh ibn 'Amr)." },
+
+    /* ---------------------------- palier 4 ---------------------------- */
+    { id: "e22", t: 4,
+      q: "Selon al-Bukhârî et Muslim, qui n'entrera pas au Paradis, parmi ceux qui colportent les paroles ?",
+      a: ["Le colporteur de ragots (an-nammâm / al-qattât)", "Le poète", "Le marchand ambulant", "Le messager"],
+      x: "Il s'agit de celui qui rapporte les paroles des uns aux autres pour semer la discorde.",
+      s: "Sahîh al-Bukhârî n°6056 ; Sahîh Muslim n°105 (hadith de Hudhayfa)." },
+
+    { id: "e29", t: 4,
+      q: "Selon Muslim, que produit la douceur (ar-rifq) lorsqu'elle est présente dans une chose ?",
+      a: ["Elle l'embellit", "Elle l'affaiblit", "Elle la rend inutile", "Elle la retarde"],
+      x: "« La douceur n'est présente dans une chose sans l'embellir, et elle n'en est retirée sans l'enlaidir. »",
+      s: "Sahîh Muslim n°2594 (hadith de 'Âisha)." },
+
+    { id: "e31", t: 4,
+      q: "Selon al-Bukhârî, quelle attitude le Prophète ﷺ a-t-il qualifiée de « parole la plus mensongère » ?",
+      a: ["La suspicion (adh-dhann)", "La plaisanterie", "Le silence", "La poésie"],
+      x: "« Gardez-vous de la suspicion, car la suspicion est la plus mensongère des paroles. N'espionnez pas… »",
+      s: "Sahîh al-Bukhârî n°6064 ; Sahîh Muslim n°2563 (hadith d'Abû Hurayra)." },
+
+    { id: "e32", t: 4,
+      q: "Selon Muslim, qui n'entrera pas au Paradis ?",
+      a: ["Celui qui a dans le cœur le poids d'un atome d'orgueil", "Celui qui porte de beaux vêtements", "Celui qui aime les belles choses", "Celui qui a des dettes remboursées"],
+      x: "Un homme demanda si aimer les beaux vêtements était de l'orgueil ; le Prophète ﷺ répondit : « Allah est beau et aime la beauté. L'orgueil, c'est rejeter la vérité et mépriser les gens. »",
+      s: "Sahîh Muslim n°91 (hadith d'Ibn Mas'ûd)." },
+
+    { id: "e33", t: 4,
+      q: "Selon al-Bukhârî, que doit faire celui qui souhaite que sa subsistance soit élargie et sa vie prolongée ?",
+      a: ["Entretenir les liens de parenté", "Voyager souvent", "Changer de métier", "Dormir davantage"],
+      x: "« Que celui qui aimerait que sa subsistance soit élargie et sa trace prolongée entretienne les liens de parenté. »",
+      s: "Sahîh al-Bukhârî n°5986 ; Sahîh Muslim n°2557 (hadith d'Anas)." },
+
+    { id: "e36", t: 4,
+      q: "Selon Muslim, pourquoi l'affaire du croyant est-elle « étonnante » ?",
+      a: ["Tout est bien pour lui : reconnaissant dans l'aisance, patient dans l'épreuve", "Il ne connaît jamais d'épreuve", "Il devient toujours riche", "Il n'a jamais besoin de prier"],
+      x: "« Cela n'appartient qu'au croyant. »",
+      s: "Sahîh Muslim n°2999 (hadith de Suhayb)." },
+
+    { id: "e37", t: 4,
+      q: "Lequel de ces péchés est cité parmi les plus grands, avec l'association à Allah ?",
+      a: ["La désobéissance envers les parents", "Oublier une invocation", "Manger debout", "Voyager seul"],
+      x: "Le Prophète ﷺ cita : l'association, la désobéissance aux parents, puis le faux témoignage, qu'il répéta avec insistance.",
+      s: "Sahîh al-Bukhârî n°5976 ; Sahîh Muslim n°87 (hadith d'Abû Bakra)." },
+
+    { id: "e39", t: 4,
+      q: "Selon le conseil du Prophète ﷺ à Abû Dharr et Mu'âdh, que faut-il faire suivre à une mauvaise action ?",
+      a: ["Une bonne action, qui l'efface", "Une longue retraite", "Une confession publique", "Un voyage"],
+      x: "« Crains Allah où que tu sois, fais suivre la mauvaise action d'une bonne qui l'effacera, et comporte-toi avec les gens selon un bon caractère. »",
+      s: "Sunan at-Tirmidhî n°1987 (hasan sahîh)." },
+
+    { id: "e41", t: 4,
+      q: "Dans les conseils de Luqmân à son fils, à quoi est comparée la plus détestable des voix ?",
+      a: ["À la voix de l'âne", "Au cri du corbeau", "Au rugissement du lion", "Au bruit du tonnerre"],
+      x: "« Sois modeste dans ta démarche et baisse ta voix, car la plus détestée des voix est celle des ânes. »",
+      s: "Coran, sourate Luqmân (31), verset 19." },
+
+    { id: "e48", t: 4,
+      q: "Selon Muslim, que doit faire celui qui voit un mal, s'il ne peut le changer par sa main ?",
+      a: ["Le changer par sa langue, sinon le réprouver par son cœur", "L'ignorer", "En parler à tout le monde", "Quitter la ville"],
+      x: "« …et c'est là le plus faible degré de la foi. »",
+      s: "Sahîh Muslim n°49 (hadith d'Abû Sa'îd al-Khudrî)." },
+
+    { id: "e56", t: 4,
+      q: "Selon al-Bukhârî et Muslim, lequel de ces gestes est compté comme une aumône ?",
+      a: ["Écarter un obstacle du chemin", "Acheter des vêtements neufs", "Dormir tôt", "Ranger sa maison"],
+      x: "La bonne parole, chaque pas vers la prière et l'aide apportée à quelqu'un pour monter sur sa monture sont aussi des aumônes.",
+      s: "Sahîh al-Bukhârî n°2989 ; Sahîh Muslim n°1009 (hadith d'Abû Hurayra)." },
+
+    /* ---------------------------- palier 5 ---------------------------- */
+    { id: "e26", t: 5,
+      q: "Le verset « Qu'ils pardonnent et passent outre ! N'aimez-vous pas qu'Allah vous pardonne ? » fut révélé au sujet de quel compagnon ?",
+      a: ["Abû Bakr, qui reprit son aide à Mistah malgré sa participation à la calomnie", "'Umar, au sujet d'un marchand", "'Uthmân, au sujet d'un voisin", "'Alî, au sujet d'un ennemi d'Uhud"],
+      x: "Abû Bakr avait juré de cesser d'aider son parent Mistah ; après ce verset, il dit : « J'aime qu'Allah me pardonne » et reprit son aide.",
+      s: "Coran, sourate An-Nûr (24), verset 22 ; Sahîh al-Bukhârî n°4750." },
+
+    { id: "e38", t: 5,
+      q: "Selon Muslim, comment le Prophète ﷺ a-t-il défini le péché (al-ithm) ?",
+      a: ["Ce qui trouble ton âme et que tu détesterais que les gens découvrent", "Tout ce qui est nouveau", "Ce que la majorité refuse", "Ce qui coûte cher"],
+      x: "« La bonté (al-birr), c'est le bon caractère ; le péché, c'est ce qui trouble ton âme et que tu détesterais que les gens découvrent. »",
+      s: "Sahîh Muslim n°2553 (hadith d'an-Nawwâs ibn Sam'ân)." },
+
+    { id: "e43", t: 5,
+      q: "Quelle sourate commence par « Malheur aux fraudeurs, qui exigent la pleine mesure… et qui trichent lorsqu'eux-mêmes mesurent » ?",
+      a: ["Al-Mutaffifîn", "Al-Humaza", "Al-Mâ'ûn", "Al-Masad"],
+      x: "Une condamnation de la fraude dans le commerce et, plus largement, de toute injustice dans les droits d'autrui.",
+      s: "Coran, sourate Al-Mutaffifîn (83), versets 1-3." },
+
+    { id: "e44", t: 5,
+      q: "Selon le Coran, que font ceux qui dévorent injustement les biens des orphelins ?",
+      a: ["Ils ne font que remplir leur ventre de feu", "Ils s'enrichissent durablement", "Ils commettent une faute légère", "Ils rendent service à la société"],
+      x: "« Ceux qui mangent injustement les biens des orphelins ne font que manger du feu dans leur ventre. »",
+      s: "Coran, sourate An-Nisâ' (4), verset 10." },
+
+    { id: "e45", t: 5,
+      q: "Selon le Coran, de qui les gaspilleurs sont-ils les frères ?",
+      a: ["Des démons", "Des riches", "Des voyageurs", "Des commerçants"],
+      x: "« Les gaspilleurs sont les frères des démons. »",
+      s: "Coran, sourate Al-Isrâ' (17), versets 26-27." },
+
+    { id: "e46", t: 5,
+      q: "Selon le Coran, qu'est-ce qui rend vaine une aumône ?",
+      a: ["Le rappel de son bienfait et le tort causé à celui qui la reçoit", "Le fait de la donner discrètement", "Le fait de la donner le matin", "Le fait de la donner à un proche"],
+      x: "« Ô vous qui croyez ! N'annulez pas vos aumônes par un rappel ou un tort. »",
+      s: "Coran, sourate Al-Baqara (2), verset 264." },
+
+    { id: "e47", t: 5,
+      q: "Selon al-Bukhârî, combien de fois demande-t-on la permission d'entrer avant de repartir si l'on ne reçoit pas de réponse ?",
+      a: ["Trois fois", "Une fois", "Sept fois", "Dix fois"],
+      x: "« Si l'un de vous demande trois fois la permission et qu'on ne la lui accorde pas, qu'il s'en retourne. »",
+      s: "Sahîh al-Bukhârî n°6245 ; Sahîh Muslim n°2153 (hadith d'Abû Mûsâ) ; Coran, sourate An-Nûr (24), verset 27." },
+
+    { id: "e50", t: 5,
+      q: "Selon Muslim, quelle récompense reçoit celui qui soulage un croyant d'une détresse de ce monde ?",
+      a: ["Allah le soulagera d'une détresse du Jour de la Résurrection", "Il sera riche toute sa vie", "Il sera célèbre", "Il n'aura plus à jeûner"],
+      x: "« …Allah aide le serviteur tant que le serviteur aide son frère. »",
+      s: "Sahîh Muslim n°2699 (hadith d'Abû Hurayra)." },
+
+    { id: "e51", t: 5,
+      q: "Selon Muslim, que sera l'injustice le Jour de la Résurrection ?",
+      a: ["Des ténèbres", "Une lumière", "Un poids léger", "Une simple erreur"],
+      x: "« Gardez-vous de l'injustice, car l'injustice sera ténèbres le Jour de la Résurrection. »",
+      s: "Sahîh Muslim n°2578 (hadith de Jâbir)." },
+
+    { id: "e52", t: 5,
+      q: "Selon al-Bukhârî, à quel moment se manifeste la véritable patience ?",
+      a: ["Au premier choc de l'épreuve", "Après une semaine", "Une fois la peine oubliée", "Lorsque les gens vous consolent"],
+      x: "Le Prophète ﷺ le dit à une femme qui pleurait sur une tombe et qui ne l'avait pas reconnu.",
+      s: "Sahîh al-Bukhârî n°1283 ; Sahîh Muslim n°926 (hadith d'Anas)." },
+
+    { id: "e58", t: 5,
+      q: "Lequel de ces cas fait partie des sept personnes qu'Allah abritera sous Son ombre le Jour où il n'y aura d'ombre que la Sienne ?",
+      a: ["Un homme dont le cœur est attaché aux mosquées", "Un homme très éloquent", "Un homme très riche", "Un homme très fort"],
+      x: "Parmi les sept aussi : le dirigeant juste, le jeune ayant grandi dans l'adoration, celui qui donne en secret, celui qui se souvient d'Allah seul et pleure.",
+      s: "Sahîh al-Bukhârî n°660 ; Sahîh Muslim n°1031 (hadith d'Abû Hurayra)." },
+
+    /* ---------------------------- palier 6 ---------------------------- */
+    { id: "e53", t: 6,
+      q: "Quelle sourate cite la consultation mutuelle parmi les qualités des croyants, au point d'en porter le nom ?",
+      a: ["Ash-Shûrâ", "Al-Hujurât", "Al-Mu'minûn", "An-Nahl"],
+      x: "« …ils se consultent entre eux à propos de leurs affaires. »",
+      s: "Coran, sourate Ash-Shûrâ (42), verset 38." },
+
+    { id: "e54", t: 6,
+      q: "Selon le Coran, contre qui faut-il témoigner avec justice, si la vérité l'exige ?",
+      a: ["Même contre soi-même, ses parents ou ses proches", "Seulement contre les étrangers", "Seulement contre les ennemis", "Contre personne"],
+      x: "« Ô vous qui croyez ! Observez strictement la justice et soyez des témoins pour Allah, fût-ce contre vous-mêmes, contre vos père et mère ou vos proches. »",
+      s: "Coran, sourate An-Nisâ' (4), verset 135." },
+
+    { id: "e55", t: 6,
+      q: "Dans quelle sourate Allah ordonne-t-Il de rendre les dépôts à leurs ayants droit et de juger avec équité ?",
+      a: ["An-Nisâ'", "Al-Baqara", "Al-Mâ'ida", "Al-Anfâl"],
+      x: "« Allah vous commande de rendre les dépôts à leurs ayants droit, et, quand vous jugez entre les gens, de juger avec équité. »",
+      s: "Coran, sourate An-Nisâ' (4), verset 58." },
+
+    { id: "e57", t: 6,
+      q: "Selon Muslim, qu'Allah a-t-Il révélé au Prophète ﷺ pour que nul ne se vante ni n'opprime autrui ?",
+      a: ["Soyez humbles les uns envers les autres", "Soyez riches les uns pour les autres", "Soyez silencieux", "Soyez fiers de votre lignée"],
+      x: "« Allah m'a révélé que vous devez être humbles, afin que nul ne se vante devant autrui et que nul n'opprime autrui. »",
+      s: "Sahîh Muslim n°2865 (hadith d'Iyâd ibn Himâr)." },
+
+    { id: "e59", t: 6,
+      q: "Dans le hadith qudsî rapporté par Muslim, qu'Allah dit-Il S'être interdit à Lui-même, et avoir interdit entre Ses serviteurs ?",
+      a: ["L'injustice", "La miséricorde", "Le pardon", "La générosité"],
+      x: "« Ô Mes serviteurs, Je Me suis interdit l'injustice et Je l'ai rendue illicite entre vous : ne soyez donc pas injustes les uns envers les autres. »",
+      s: "Sahîh Muslim n°2577 (hadith d'Abû Dharr)." },
+
+    { id: "e62", t: 6,
+      q: "Selon le Coran, comment le Prophète ﷺ a-t-il gagné le cœur de ses compagnons ?",
+      a: ["Par sa douceur : s'il avait été rude, ils se seraient dispersés", "Par ses richesses", "Par la contrainte", "Par sa lignée seule"],
+      x: "« C'est par une miséricorde d'Allah que tu as été doux envers eux ; si tu avais été rude et dur de cœur, ils se seraient dispersés loin de toi. »",
+      s: "Coran, sourate Âl 'Imrân (3), verset 159." },
+
+    { id: "e63", t: 6,
+      q: "Selon at-Tirmidhî, qu'est-ce qui fait le plus entrer les gens au Paradis ?",
+      a: ["La crainte d'Allah et le bon caractère", "La richesse et la renommée", "Le savoir seul", "La force physique"],
+      x: "Interrogé sur ce qui fait le plus entrer en Enfer, il cita la bouche et le sexe.",
+      s: "Sunan at-Tirmidhî n°2004 (hadith d'Abû Hurayra, hasan sahîh)." }
+  ].map(function (q) { q.theme = 'ethique'; return q; }));
+})();
