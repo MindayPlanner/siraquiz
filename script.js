@@ -290,6 +290,52 @@
     return Object.keys(Store.data.validated).filter(function (id) { return QUESTION_INDEX[id]; }).length;
   }
 
+  /* Indicateur de niveau en haut à droite (en-tête) ---------------------
+     Créé par ce script avec ses propres styles, pour ne modifier qu'un fichier. */
+  var LEVEL_BADGE_CSS =
+    '.level-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;margin-right:4px;border-radius:999px;' +
+    'background:var(--paper);border:1px solid var(--line);color:var(--olive-900);text-decoration:none;font-size:.88rem;font-weight:600;' +
+    'box-shadow:var(--shadow-1);position:relative;overflow:hidden;transition:border-color .2s,transform .2s;-webkit-tap-highlight-color:transparent}' +
+    '.level-badge:hover{border-color:var(--sage-400)}' +
+    '.level-badge svg{width:26px;height:26px;flex:none}' +
+    '.level-badge svg use{fill:var(--sage-100);stroke:var(--olive);stroke-width:7}' +
+    '.level-badge-num{font-family:var(--serif);font-size:1rem;font-variant-numeric:tabular-nums}' +
+    '.level-badge-lbl{color:var(--muted);font-weight:500}' +
+    '.level-badge-bar{position:absolute;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width .6s var(--ease)}' +
+    '.level-badge.is-up{animation:levelBadgeUp .7s var(--ease)}' +
+    '@keyframes levelBadgeUp{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}' +
+    '@media (max-width:560px){.level-badge{padding:4px 10px 4px 5px;margin-right:2px}.level-badge svg{width:22px;height:22px}}';
+
+  var levelBadge = null, levelBadgeShown = null;
+
+  function createLevelBadge() {
+    var style = document.createElement('style');
+    style.textContent = LEVEL_BADGE_CSS;
+    document.head.appendChild(style);
+    levelBadge = el('a', { href: '#resultats', class: 'level-badge' }, [
+      icon('star8'),
+      el('span', { class: 'level-badge-lbl', text: 'Niv.' }),
+      el('span', { class: 'level-badge-num', text: '1' }),
+      el('span', { class: 'level-badge-bar', 'aria-hidden': 'true' })
+    ]);
+    var nav = document.querySelector('.topnav');
+    nav.insertBefore(levelBadge, nav.firstChild);
+  }
+
+  function updateLevelBadge() {
+    if (!levelBadge) return;
+    var d = Store.data, p = C.levelProgress(d.xp, d.level);
+    levelBadge.querySelector('.level-badge-num').textContent = String(d.level);
+    levelBadge.querySelector('.level-badge-bar').style.width = p.pct + '%';
+    var label = 'Niveau ' + d.level + ' sur ' + C.MAX_LEVEL + (p.max ? ' (niveau maximal)' : ', ' + p.pct + ' % vers le niveau ' + (d.level + 1)) + ' · ' + fmtNum(d.xp) + ' XP';
+    levelBadge.setAttribute('aria-label', label + '. Voir mes résultats');
+    levelBadge.title = label;
+    if (levelBadgeShown !== null && d.level > levelBadgeShown) {
+      levelBadge.classList.remove('is-up'); void levelBadge.offsetWidth; levelBadge.classList.add('is-up');
+    }
+    levelBadgeShown = d.level;
+  }
+
   /** Carte de progression (niveau, étape, barre d'XP). */
   function progressCard(container, compact) {
     var d = Store.data;
@@ -366,6 +412,7 @@
     document.title = (route === 'accueil' ? '' : screen.getAttribute('data-title') + ' · ') + 'SiraQuiz';
     window.scrollTo(0, 0);
 
+    updateLevelBadge();
     switch (route) {
       case 'accueil': renderHome(); break;
       case 'jouer': renderPlay(); break;
@@ -539,6 +586,7 @@
     game.xpGained += xp;
     Store.markAnswered(q.id, ok);
     var lv = Store.addXp(xp);
+    updateLevelBadge();
     Store.save(); // XP et niveau sauvegardés immédiatement
 
     var buttons = $('quizOptions').querySelectorAll('.option');
@@ -1011,6 +1059,8 @@
       }).then(function (yes) {
         if (!yes) return;
         Store.clearAll();
+        levelBadgeShown = null;
+        updateLevelBadge();
         lastResult = null; reviewEntry = null;
         renderSettings();
         toast('Vos données ont été effacées.');
@@ -1060,6 +1110,7 @@
     window.addEventListener('storage', function (e) {
       if (e.key !== STORAGE_KEY && e.key !== null) return;
       Store.data = Store.load();
+      updateLevelBadge();
       if (currentRoute && currentRoute !== 'quiz') render(currentRoute);
     });
 
@@ -1069,6 +1120,7 @@
   function boot() {
     Store.init();
     if (!Store.available) $('storageWarning').hidden = false;
+    createLevelBadge();
     bindEvents();
     setupPWA();
     onHashChange();
