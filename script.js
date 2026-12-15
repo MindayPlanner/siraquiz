@@ -9,7 +9,7 @@
    Sommaire :
      1. Configuration
      2. Utilitaires
-     3. Store (localStorage) + migration des données de la version 1
+     3. Store (localStorage)
      4. Progression (XP, niveau) et statistiques
      5. Navigation (routes par #ancre)
      6. Écrans : accueil, nouvelle partie, quiz, bilan, revue, résultats, paramètres
@@ -25,8 +25,11 @@
   var BANK = window.SIRAQUIZ_BANK || [];
   var THEMES = C.THEMES, THEME_ORDER = C.THEME_ORDER;
   var QUESTIONS_PER_GAME = C.SELECTION.QUESTIONS_PER_GAME;
-  var STORAGE_KEY = 'siraquiz.data.v2';
-  var LEGACY_KEY = 'siraquiz.data.v1';      // données de la première version
+  /* Clé de sauvegarde. Elle a été changée lors de la mise à jour du
+     15/12/2026 pour remettre TOUS les joueurs à zéro (niveau 1, historique vide).
+     Ne plus la modifier ensuite : changer cette clé efface la progression de tous. */
+  var STORAGE_KEY = 'siraquiz.data.v3';
+  var OLD_KEYS = ['siraquiz.data.v1', 'siraquiz.data.v2']; // anciennes sauvegardes, supprimées au démarrage
   var LEGACY_LEVELS = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile' };
 
   var ERAS = {
@@ -103,7 +106,6 @@
   var Store = {
     available: false,
     data: null,
-    migrated: null, // informations sur une migration effectuée à ce démarrage
 
     init: function () {
       try {
@@ -125,69 +127,23 @@
       try { var raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
     },
 
-    /** Lecture + validation défensive ; migration automatique depuis la version 1. */
+    /** Lecture + validation défensive des données enregistrées. */
     load: function () {
       var d = this.defaults();
       if (!this.available) return d;
+      // Remise à zéro de la mise à jour : les anciennes sauvegardes sont supprimées
+      // et ne sont pas reprises. Chacun repart du niveau 1.
+      OLD_KEYS.forEach(function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* ignore */ } });
       var parsed = this.read(STORAGE_KEY);
-      if (!parsed) {
-        var legacy = this.read(LEGACY_KEY);
-        if (legacy && Array.isArray(legacy.history)) {
-          d = this.migrateFromV1(legacy);
-          if (this.persist(d)) {
-            try { window.localStorage.removeItem(LEGACY_KEY); } catch (e) { /* ignore */ }
-          }
-        }
-        return d;
-      }
+      if (!parsed) return d;
       if (typeof parsed.xp === 'number' && parsed.xp >= 0) d.xp = parsed.xp;
       if (typeof parsed.level === 'number') d.level = Math.min(C.MAX_LEVEL, Math.max(1, Math.floor(parsed.level)));
       if (parsed.validated && typeof parsed.validated === 'object') d.validated = parsed.validated;
       if (Array.isArray(parsed.recent)) d.recent = parsed.recent.slice(-C.SELECTION.RECENT_MEMORY);
       if (Array.isArray(parsed.history)) d.history = parsed.history.filter(function (h) { return h && typeof h.score === 'number' && typeof h.date === 'number'; });
       if (parsed.createdAt) d.createdAt = parsed.createdAt;
-      if (parsed.migration) d.migration = parsed.migration;
       // Le niveau ne diminue jamais, même si les barèmes changent
       d.level = Math.max(d.level, C.levelFromXp(d.xp));
-      return d;
-    },
-
-    /**
-     * Migration des données de la version 1 (niveaux Facile/Moyen/Difficile).
-     * - Toutes les anciennes parties sont conservées dans l'historique.
-     * - Les bonnes réponses passées sur des questions toujours présentes sont
-     *   comptées comme « validées » et rapportent leurs XP (une seule fois).
-     */
-    migrateFromV1: function (old) {
-      var d = this.defaults();
-      var gained = 0;
-      d.history = old.history.filter(function (h) { return h && typeof h.score === 'number' && typeof h.date === 'number'; })
-        .map(function (h) {
-          (h.answers || []).forEach(function (a) {
-            var q = QUESTION_INDEX[a.id];
-            if (a.ok && q && !d.validated[a.id]) {
-              d.validated[a.id] = 1;
-              gained += C.XP_BY_TIER[q.t];
-            }
-          });
-          return {
-            id: h.id || uid(), v: 1, date: h.date, legacyLevel: h.level,
-            theme: 'sira', themes: ['sira'],
-            score: h.score, total: h.total || 10, percent: h.percent, correct: h.correct, wrong: h.wrong,
-            durationSec: h.durationSec, xpGained: 0, levelStart: null, levelEnd: null,
-            answers: (h.answers || []).map(function (a) {
-              return { id: a.id, chosen: a.chosen, ok: a.ok, theme: 'sira', xp: 0, q: a.q, given: a.given, right: a.right };
-            })
-          };
-        });
-      var seen = [];
-      if (old.seen) Object.keys(old.seen).forEach(function (k) { if (Array.isArray(old.seen[k])) seen = seen.concat(old.seen[k]); });
-      d.recent = seen.filter(function (id) { return QUESTION_INDEX[id]; }).slice(-C.SELECTION.RECENT_MEMORY);
-      d.xp = gained;
-      d.level = C.levelFromXp(gained);
-      if (old.createdAt) d.createdAt = old.createdAt;
-      d.migration = { from: 1, date: Date.now(), games: d.history.length, xp: gained };
-      this.migrated = d.migration;
       return d;
     },
 
@@ -249,7 +205,7 @@
 
     clearAll: function () {
       if (this.available) {
-        try { window.localStorage.removeItem(STORAGE_KEY); window.localStorage.removeItem(LEGACY_KEY); } catch (e) { /* ignore */ }
+        try { window.localStorage.removeItem(STORAGE_KEY); OLD_KEYS.forEach(function (k) { window.localStorage.removeItem(k); }); } catch (e) { /* ignore */ }
       }
       this.data = this.defaults();
     },
@@ -1124,10 +1080,6 @@
     bindEvents();
     setupPWA();
     onHashChange();
-    if (Store.migrated) {
-      var m = Store.migrated;
-      toast('Mise à jour : vos ' + m.games + ' partie' + (m.games > 1 ? 's' : '') + ' précédente' + (m.games > 1 ? 's sont conservées' : ' est conservée') + ' (+' + m.xp + ' XP).', 5000);
-    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
