@@ -5,7 +5,7 @@
    il ne gère que les fichiers du dossier SiraQuiz lui-même.
    Pour publier une mise à jour, incrémentez CACHE_VERSION.
    ========================================================================== */
-const CACHE_VERSION = 'siraquiz-v3';
+const CACHE_VERSION = 'siraquiz-v2';
 const ASSETS = [
   './',
   './index.html',
