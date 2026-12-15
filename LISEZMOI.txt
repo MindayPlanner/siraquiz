@@ -1,0 +1,56 @@
+SiraQuiz — Apprends. Découvre. Approfondis.
+============================================
+Version 2 — Quiz d'apprentissage islamique hors ligne :
+100 niveaux, 5 thèmes, 340 questions, une source après chaque réponse.
+
+DÉMARRAGE RAPIDE
+  Double-cliquez sur index.html. L'application fonctionne sans connexion
+  Internet. Votre niveau, vos XP et vos résultats sont enregistrés sur cet
+  appareil uniquement (localStorage).
+
+INSTALLATION SUR L'ÉCRAN D'ACCUEIL (facultatif)
+  Nécessite de publier le dossier sur un hébergement https (GitHub Pages,
+  Netlify Drop…). Voir Guide-SiraQuiz.pdf, section 7.
+  Après une mise à jour publiée : changer CACHE_VERSION dans sw.js.
+
+CONTENU DU DOSSIER
+  index.html                   Structure des écrans
+  style.css                    Design et responsive
+  script.js                    Logique, sauvegarde locale, migration v1 → v2
+  progression.js               Règles centralisées : thèmes, étapes, XP, coût
+                               des niveaux, réglages du tirage des questions
+  data/questions-sira.js       Thème 1 : la vie du Prophète ﷺ (94 questions)
+  data/questions-adoration.js  Thème 2 : la prière et l'adoration (57)
+  data/questions-coran.js      Thème 3 : le Coran et les invocations (57)
+  data/questions-prophetes.js  Thème 4 : les prophètes et l'histoire (70)
+  data/questions-ethique.js    Thème 5 : éthique et comportement (62)
+  manifest.webmanifest, sw.js  Installation et hors ligne (mode https)
+  icons/                       Icônes de l'application
+  Guide-SiraQuiz.pdf           Guide d'utilisation, d'installation et de maintenance
+
+NOUVEAUTÉS DE LA VERSION 2
+  - Les niveaux Facile / Moyen / Difficile sont remplacés par une progression
+    du niveau 1 au niveau 100, en 6 étapes de difficulté croissante.
+  - XP par bonne réponse (10 à 40 selon la difficulté). Une question ne
+    rapporte des XP qu'à sa première bonne réponse (anti-répétition).
+  - Cinq thèmes ; mode « Tous les thèmes » par défaut, ou un thème précis.
+  - Après chaque réponse : bonne réponse, explication et source précise.
+  - Historique enrichi (niveaux, thèmes, XP, sources) et progression par thème.
+
+MIGRATION DES DONNÉES (automatique)
+  Au premier lancement de la version 2 dans le même navigateur, les parties
+  de la version 1 sont conservées dans l'historique (« Ancienne version »).
+  Les bonnes réponses passées sur des questions toujours présentes sont
+  comptées comme validées et rapportent leurs XP, une seule fois.
+
+CONFIDENTIALITÉ
+  Aucun serveur, aucun compte, aucune API, aucune publicité, aucun suivi.
+  Aucune donnée ne quitte l'appareil.
+
+SOURCES
+  Chaque question contient sa référence (champ « s » dans data/) :
+  Coran (sourate, verset), Sahîh al-Bukhârî et Sahîh Muslim (numérotation
+  Fu'âd 'Abd al-Bâqî / sunnah.com), Sunan d'Abû Dâwûd et d'at-Tirmidhî
+  (avec degré), Ibn Hishâm, Ar-Rahîq al-Makhtûm, Ibn Sa'd, Ibn Kathîr,
+  Ibn Qudâma, Ibn Rushd. Relecture par une personne qualifiée recommandée
+  avant toute diffusion commerciale.
